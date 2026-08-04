@@ -1,0 +1,129 @@
+# Wá wo event architecture
+
+## 1. Problem statement
+
+The existing event-registration process relies on forms and spreadsheets. This becomes difficult to manage as the number of events and registrations increases.
+
+Wá wo event replaces this process with a serverless web application that does not require a permanent server.
+
+## 2. Architecture flow
+
+1. A visitor opens the website using the CloudFront address.
+2. CloudFront retrieves HTML, CSS and JavaScript from the private S3 bucket.
+3. JavaScript sends an HTTP request to API Gateway.
+4. API Gateway selects the Lambda function connected to the requested route.
+5. Lambda validates and processes the request.
+6. Lambda reads from or writes to DynamoDB.
+7. Lambda returns a response through API Gateway.
+8. CloudWatch records Lambda logs and metrics.
+
+## 3. AWS services
+
+| Service | Responsibility | Reason selected |
+|---|---|---|
+| Amazon S3 | Stores frontend files | Low-cost static file storage |
+| Amazon CloudFront | Delivers the website over HTTPS | Secure access to private S3 files |
+| API Gateway | Provides REST endpoints | Managed connection between HTTP and Lambda |
+| AWS Lambda | Runs backend Python code | No server management and automatic scaling |
+| DynamoDB | Stores application data | Managed serverless NoSQL database |
+| CloudWatch | Collects logs and metrics | Troubleshooting and monitoring |
+| IAM | Controls AWS permissions | Supports least-privilege access |
+| AWS SAM | Defines serverless resources | Simplifies CloudFormation |
+| AWS Budgets | Tracks project costs | Helps prevent unexpected spending |
+
+## 4. API design
+
+| Method | Endpoint | Lambda function |
+|---|---|---|
+| POST | `/register` | `RegisterFunction` |
+| GET | `/events` | `ListEventsFunction` |
+| GET | `/registrations/{email}` | `GetRegistrationsFunction` |
+| DELETE | `/registration/{id}` | `CancelRegistrationFunction` |
+
+## 5. Events table
+
+The Events table uses `eventId` as its partition key.
+
+Planned event attributes include:
+
+- `eventId`
+- `name`
+- `date`
+- `location`
+- `capacity`
+- `availableSeats`
+- `status`
+
+The table uses DynamoDB on-demand billing.
+
+## 6. Registrations table
+
+The Registrations table uses `registrationId` as its partition key.
+
+Planned registration attributes include:
+
+- `registrationId`
+- `eventId`
+- `name`
+- `email`
+- `createdAt`
+- `status`
+
+The table has an `email-index` Global Secondary Index. This allows the application to find registrations by email without scanning the complete table.
+
+## 7. IAM permissions
+
+Each Lambda receives only the DynamoDB access it needs:
+
+| Function | Events table | Registrations table |
+|---|---|---|
+| List events | Read | None |
+| Register | Read | Write |
+| Get registrations | None | Read |
+| Cancel registration | None | Write |
+
+This follows the principle of least privilege.
+
+## 8. Frontend security
+
+The S3 bucket blocks all direct public access.
+
+CloudFront uses Origin Access Control to retrieve files from S3. Visitors access the website through CloudFront using HTTPS.
+
+## 9. API security
+
+CORS allows the frontend to communicate with the API.
+
+The development configuration currently permits all origins. It can be restricted to the CloudFront domain before production deployment.
+
+Input validation and sanitization will be implemented during Phase 2.
+
+## 10. Cost controls
+
+The architecture limits costs by using:
+
+- Lambda functions that run only when invoked.
+- DynamoDB on-demand billing.
+- A 128 MB Lambda memory limit.
+- A 10-second Lambda timeout.
+- S3 for small static files.
+- CloudFront caching.
+- An AWS monthly cost budget.
+
+## 11. Infrastructure as code
+
+All AWS resources are declared in `template.yaml`.
+
+AWS SAM validates and builds the template locally. During deployment, SAM uses CloudFormation to create the resources as one stack.
+
+The planned development stack name is `wa-wo-event-dev`.
+
+## 12. Current limitations
+
+- Lambda functions currently return temporary responses.
+- DynamoDB operations have not been implemented.
+- Input validation has not been implemented.
+- CloudWatch alarms will be added during Phase 4.
+- CI/CD will be added during Phase 3.
+- The infrastructure has not been deployed.
+- MFA for the everyday IAM user remains a pending security improvement.
