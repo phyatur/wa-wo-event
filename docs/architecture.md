@@ -196,7 +196,21 @@ The deployment workflow is manually triggered and restricted to `main`. It will 
 
 See [CI/CD architecture](cicd.md) for the detailed workflow.
 
-## 15. Current limitations
+## 15. Monitoring and security
+
+Lambda emits structured JSON logs to four dedicated CloudWatch log groups. Log retention is limited to 14 days.
+
+API Gateway limits traffic to 10 requests per second with a burst capacity of 20 requests. Each Lambda function has a reserved-concurrency limit of five.
+
+A combined Lambda error alarm monitors all four functions, while a separate alarm monitors API Gateway 5XX responses. Both alarms publish to an SNS topic that supports an optional email subscription.
+
+The CloudWatch operations dashboard displays Lambda invocations, Lambda errors, API request counts, and API server errors.
+
+DynamoDB and the frontend S3 bucket use encryption at rest. The S3 bucket also uses versioning, lifecycle cleanup, public-access blocking, CloudFront Origin Access Control, and HTTPS redirection.
+
+See [monitoring and security](monitoring-security.md) for detailed settings and the Phase 5 verification plan.
+
+## 16. Current limitations
 
 - The frontend is not connected to the API.
 - The API has not been tested against deployed DynamoDB tables.
@@ -204,7 +218,7 @@ See [CI/CD architecture](cicd.md) for the detailed workflow.
 - Cancellation does not restore event capacity.
 - Public email lookup does not verify email ownership.
 - Public cancellation does not verify registration ownership.
-- CloudWatch alarms have not been configured.
+- Monitoring resources are configured but will not produce data until the application is deployed.
 - CI/CD is configured, but the application deployment is intentionally deferred until Phase 5.
 - The infrastructure has not been deployed.
 - MFA for the everyday IAM user remains pending.

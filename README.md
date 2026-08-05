@@ -167,6 +167,25 @@ GitHub does not store permanent AWS access keys. The OIDC authentication workflo
 
 Detailed documentation is available in [docs/cicd.md](docs/cicd.md).
 
+### Phase 4 — Monitoring and security
+
+Phase 4 added:
+
+- Structured JSON logging for all Lambda functions.
+- Four CloudWatch log groups with 14-day retention.
+- API Gateway request throttling.
+- Lambda reserved-concurrency limits.
+- Combined Lambda error monitoring.
+- API Gateway 5XX monitoring.
+- SNS operational notifications.
+- A CloudWatch operations dashboard.
+- Explicit DynamoDB and S3 encryption.
+- S3 versioning and lifecycle cost controls.
+
+These resources are defined in the SAM template and will become active during Phase 5 deployment.
+
+Detailed documentation is available in [docs/monitoring-security.md](docs/monitoring-security.md).
+
 ## Current limitations
 
 - The frontend is not yet connected to the API.
@@ -174,7 +193,7 @@ Detailed documentation is available in [docs/cicd.md](docs/cicd.md).
 - Cancellation does not restore event capacity.
 - Email lookup does not verify ownership of the email address.
 - Cancellation does not verify ownership of the registration ID.
-- CloudWatch alarms will be added during Phase 4.
+- CloudWatch alarms and dashboards are defined but will become active during Phase 5 deployment.
 - The deployment workflow is configured but will not be executed until Phase 5.
 - The application has not yet been deployed to AWS.
 
@@ -183,5 +202,5 @@ Detailed documentation is available in [docs/cicd.md](docs/cicd.md).
 1. Infrastructure foundation — Complete
 2. API development — Complete
 3. CI/CD automation — Complete
-4. Monitoring and security — Not started
+4. Monitoring and security — Complete
 5. Deployment and optimization — Not started
