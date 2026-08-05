@@ -2,11 +2,28 @@ AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 Description: Serverless Event Registration and Ticketing System
 
+Parameters:
+  AlertEmail:
+    Type: String
+    Default: ""
+    Description: Optional email address for operational alerts
+
+Conditions:
+  HasAlertEmail: !Not
+    - !Equals
+      - !Ref AlertEmail
+      - ""
+
 Globals:
   Function:
     Runtime: python3.11
     MemorySize: 128
     Timeout: 10
+    ReservedConcurrentExecutions: 5
+    LoggingConfig:
+      LogFormat: JSON
+      ApplicationLogLevel: INFO
+      SystemLogLevel: INFO
 
 Resources:
   WaWoEventApi:
@@ -19,6 +36,11 @@ Resources:
         AllowMethods: "'GET,POST,DELETE,OPTIONS'"
         AllowHeaders: "'Content-Type'"
         AllowOrigin: "'*'"
+      MethodSettings:
+        - ResourcePath: "/*"
+          HttpMethod: "*"
+          ThrottlingRateLimit: 10
+          ThrottlingBurstLimit: 20
 
   ListEventsFunction:
     Type: AWS::Serverless::Function
@@ -107,6 +129,22 @@ Resources:
     Type: AWS::S3::Bucket
     Properties:
       BucketName: !Sub "wa-wo-event-frontend-${AWS::AccountId}-${AWS::Region}"
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+
+      VersioningConfiguration:
+        Status: Enabled
+
+      LifecycleConfiguration:
+        Rules:
+          - Id: RemoveOldFrontendVersions
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 30
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 7
       PublicAccessBlockConfiguration:
         BlockPublicAcls: true
         IgnorePublicAcls: true
@@ -172,11 +210,252 @@ Resources:
               StringEquals:
                 AWS:SourceArn: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${FrontendDistribution}"
 
+  MonitoringAlertsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: wa-wo-event-alerts-dev
+      DisplayName: Wa wo event alerts
+      Tags:
+        - Key: Project
+          Value: wa-wo-event
+
+  MonitoringAlertsTopicPolicy:
+    Type: AWS::SNS::TopicPolicy
+    Properties:
+      Topics:
+        - !Ref MonitoringAlertsTopic
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Sid: AllowCloudWatchAlarms
+            Effect: Allow
+            Principal:
+              Service: cloudwatch.amazonaws.com
+            Action:
+              - sns:Publish
+            Resource: !Ref MonitoringAlertsTopic
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+              ArnLike:
+                aws:SourceArn: !Sub "arn:${AWS::Partition}:cloudwatch:${AWS::Region}:${AWS::AccountId}:alarm:wa-wo-event-*"
+
+  MonitoringEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasAlertEmail
+    Properties:
+      Protocol: email
+      Endpoint: !Ref AlertEmail
+      TopicArn: !Ref MonitoringAlertsTopic
+
+  LambdaErrorsAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: wa-wo-event-lambda-errors-dev
+      AlarmDescription: At least one Lambda function reported an error
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      Threshold: 1
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref MonitoringAlertsTopic
+      Metrics:
+        - Id: listErrors
+          Label: List events errors
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/Lambda
+              MetricName: Errors
+              Dimensions:
+                - Name: FunctionName
+                  Value: !Ref ListEventsFunction
+            Period: 300
+            Stat: Sum
+
+        - Id: registerErrors
+          Label: Registration errors
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/Lambda
+              MetricName: Errors
+              Dimensions:
+                - Name: FunctionName
+                  Value: !Ref RegisterFunction
+            Period: 300
+            Stat: Sum
+
+        - Id: lookupErrors
+          Label: Registration lookup errors
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/Lambda
+              MetricName: Errors
+              Dimensions:
+                - Name: FunctionName
+                  Value: !Ref GetRegistrationsFunction
+            Period: 300
+            Stat: Sum
+
+        - Id: cancelErrors
+          Label: Cancellation errors
+          ReturnData: false
+          MetricStat:
+            Metric:
+              Namespace: AWS/Lambda
+              MetricName: Errors
+              Dimensions:
+                - Name: FunctionName
+                  Value: !Ref CancelRegistrationFunction
+            Period: 300
+            Stat: Sum
+
+        - Id: totalErrors
+          Label: Total Lambda errors
+          Expression: listErrors + registerErrors + lookupErrors + cancelErrors
+          ReturnData: true
+
+  ApiGateway5xxAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: wa-wo-event-api-5xx-errors-dev
+      AlarmDescription: API Gateway returned at least one server-side error
+      Namespace: AWS/ApiGateway
+      MetricName: 5XXError
+      Dimensions:
+        - Name: ApiName
+          Value: wa-wo-event-api-dev
+        - Name: Stage
+          Value: dev
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      DatapointsToAlarm: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref MonitoringAlertsTopic
+
+  OperationsDashboard:
+    Type: AWS::CloudWatch::Dashboard
+    Properties:
+      DashboardName: wa-wo-event-dev
+      DashboardBody: !Sub |
+        {
+          "start": "-PT3H",
+          "periodOverride": "inherit",
+          "widgets": [
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 0,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "title": "Lambda invocations",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "stacked": false,
+                "stat": "Sum",
+                "period": 300,
+                "metrics": [
+                  ["AWS/Lambda", "Invocations", "FunctionName", "${ListEventsFunction}"],
+                  ["AWS/Lambda", "Invocations", "FunctionName", "${RegisterFunction}"],
+                  ["AWS/Lambda", "Invocations", "FunctionName", "${GetRegistrationsFunction}"],
+                  ["AWS/Lambda", "Invocations", "FunctionName", "${CancelRegistrationFunction}"]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 12,
+              "y": 0,
+              "width": 12,
+              "height": 6,
+              "properties": {
+                "title": "Lambda errors",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "stacked": false,
+                "stat": "Sum",
+                "period": 300,
+                "metrics": [
+                  ["AWS/Lambda", "Errors", "FunctionName", "${ListEventsFunction}"],
+                  ["AWS/Lambda", "Errors", "FunctionName", "${RegisterFunction}"],
+                  ["AWS/Lambda", "Errors", "FunctionName", "${GetRegistrationsFunction}"],
+                  ["AWS/Lambda", "Errors", "FunctionName", "${CancelRegistrationFunction}"]
+                ]
+              }
+            },
+            {
+              "type": "metric",
+              "x": 0,
+              "y": 6,
+              "width": 24,
+              "height": 6,
+              "properties": {
+                "title": "API requests and server errors",
+                "region": "${AWS::Region}",
+                "view": "timeSeries",
+                "stacked": false,
+                "stat": "Sum",
+                "period": 300,
+                "metrics": [
+                  ["AWS/ApiGateway", "Count", "ApiName", "wa-wo-event-api-dev", "Stage", "dev"],
+                  ["AWS/ApiGateway", "5XXError", "ApiName", "wa-wo-event-api-dev", "Stage", "dev"]
+                ]
+              }
+            }
+          ]
+        }
+
+  ListEventsLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${ListEventsFunction}"
+      RetentionInDays: 14
+      Tags:
+        - Key: Project
+          Value: wa-wo-event
+
+  RegisterLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${RegisterFunction}"
+      RetentionInDays: 14
+      Tags:
+        - Key: Project
+          Value: wa-wo-event
+
+  GetRegistrationsLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${GetRegistrationsFunction}"
+      RetentionInDays: 14
+      Tags:
+        - Key: Project
+          Value: wa-wo-event
+
+  CancelRegistrationLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${CancelRegistrationFunction}"
+      RetentionInDays: 14
+      Tags:
+        - Key: Project
+          Value: wa-wo-event
+
   EventsTable:
     Type: AWS::DynamoDB::Table
     Properties:
       TableName: wa-wo-event-events-dev
       BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
       AttributeDefinitions:
         - AttributeName: eventId
           AttributeType: S
@@ -189,6 +468,8 @@ Resources:
     Properties:
       TableName: wa-wo-event-registrations-dev
       BillingMode: PAY_PER_REQUEST
+      SSESpecification:
+        SSEEnabled: true
       AttributeDefinitions:
         - AttributeName: registrationId
           AttributeType: S
@@ -225,3 +506,11 @@ Outputs:
   RegistrationsTableName:
     Description: DynamoDB registrations table
     Value: !Ref RegistrationsTable
+
+  MonitoringAlertsTopicArn:
+    Description: SNS topic used for operational alerts
+    Value: !Ref MonitoringAlertsTopic
+
+  OperationsDashboardName:
+    Description: CloudWatch operations dashboard
+    Value: !Ref OperationsDashboard
