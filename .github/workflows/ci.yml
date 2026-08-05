@@ -49,5 +49,11 @@ jobs:
       - name: Validate SAM template
         run: sam validate --lint
 
+      - name: Validate GitHub OIDC template
+        run: sam validate --lint --template-file infrastructure/github-oidc.yaml
+
+      - name: Validate deployment access template
+        run: sam validate --lint --template-file infrastructure/deployment-access.yaml
+
       - name: Build SAM application
         run: sam build
