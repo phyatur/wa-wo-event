@@ -1,0 +1,59 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Secure GitHub Actions OIDC authentication for Wá wo event
+
+Parameters:
+  GitHubOwnerId:
+    Type: String
+    Description: Permanent numeric ID of the GitHub repository owner
+    AllowedPattern: "^[0-9]+$"
+
+  GitHubRepositoryId:
+    Type: String
+    Description: Permanent numeric ID of the GitHub repository
+    AllowedPattern: "^[0-9]+$"
+
+Resources:
+  GitHubOidcProvider:
+    Type: AWS::IAM::OIDCProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList:
+        - sts.amazonaws.com
+      Tags:
+        - Key: Project
+          Value: wa-wo-event
+
+  GitHubActionsRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: !Sub "wa-wo-event-github-actions-${AWS::Region}"
+      Description: Temporary GitHub Actions identity for Wá wo event
+      MaxSessionDuration: 3600
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Federated: !Ref GitHubOidcProvider
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Sub
+                  - "repo:phyatur@${OwnerId}/wa-wo-event@${RepositoryId}:ref:refs/heads/main"
+                  - OwnerId: !Ref GitHubOwnerId
+                    RepositoryId: !Ref GitHubRepositoryId
+      Tags:
+        - Key: Project
+          Value: wa-wo-event
+        - Key: ManagedBy
+          Value: CloudFormation
+
+Outputs:
+  GitHubActionsRoleArn:
+    Description: IAM role that GitHub Actions will temporarily assume
+    Value: !GetAtt GitHubActionsRole.Arn
+
+  GitHubOidcProviderArn:
+    Description: GitHub OIDC identity provider
+    Value: !Ref GitHubOidcProvider
