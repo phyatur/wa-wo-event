@@ -173,7 +173,30 @@ The tests cover:
 - DynamoDB failures.
 - Correct HTTP status codes.
 
-## 14. Current limitations
+## 14. CI/CD and deployment security
+
+GitHub Actions provides Continuous Integration and a controlled Continuous Deployment process.
+
+The CI workflow runs the automated tests, validates all SAM and CloudFormation templates, and builds the application. It runs for feature-branch pushes, pull requests targeting `main`, and changes to `main`.
+
+The `main` branch is protected by a GitHub ruleset. The `Test and build` status check must succeed before changes can be merged.
+
+GitHub Actions authenticates with AWS through OpenID Connect. No permanent AWS access key or secret access key is stored in GitHub.
+
+The deployment process uses two IAM roles:
+
+1. The GitHub Actions role receives temporary AWS credentials.
+2. The CloudFormation execution role creates and updates application resources.
+
+The OIDC trust policy permits authentication only from the permanent identity of the `phyatur/wa-wo-event` repository and its `main` branch.
+
+SAM deployment packages are stored in a private, encrypted, versioned S3 artifact bucket. Old deployment artifacts are removed automatically through an S3 lifecycle rule.
+
+The deployment workflow is manually triggered and restricted to `main`. It will be executed during Phase 5.
+
+See [CI/CD architecture](cicd.md) for the detailed workflow.
+
+## 15. Current limitations
 
 - The frontend is not connected to the API.
 - The API has not been tested against deployed DynamoDB tables.
@@ -182,6 +205,6 @@ The tests cover:
 - Public email lookup does not verify email ownership.
 - Public cancellation does not verify registration ownership.
 - CloudWatch alarms have not been configured.
-- CI/CD has not been configured.
+- CI/CD is configured, but the application deployment is intentionally deferred until Phase 5.
 - The infrastructure has not been deployed.
 - MFA for the everyday IAM user remains pending.

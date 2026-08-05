@@ -34,7 +34,7 @@ The project uses:
 - Amazon CloudWatch for logs and monitoring.
 - AWS IAM for permissions.
 - AWS SAM and CloudFormation to define the infrastructure.
-- GitHub Actions for CI/CD in a later phase.
+- GitHub Actions for automated testing, SAM validation, secure AWS OIDC authentication, and controlled deployments.
 
 ## Project structure
 
@@ -151,6 +151,22 @@ The application now includes:
 
 The infrastructure and API have been tested locally but have not yet been deployed to AWS.
 
+### Phase 3 — CI/CD automation
+
+Phase 3 added:
+
+- Continuous Integration for feature branches, pull requests, and `main`.
+- Automated Python tests, SAM linting, and application builds.
+- A protected `main` branch with required status checks.
+- Secure GitHub-to-AWS authentication using OIDC.
+- Separate GitHub Actions and CloudFormation execution roles.
+- A private, encrypted deployment-artifact bucket.
+- A manually controlled SAM deployment workflow restricted to `main`.
+
+GitHub does not store permanent AWS access keys. The OIDC authentication workflow has been successfully tested.
+
+Detailed documentation is available in [docs/cicd.md](docs/cicd.md).
+
 ## Current limitations
 
 - The frontend is not yet connected to the API.
@@ -159,13 +175,13 @@ The infrastructure and API have been tested locally but have not yet been deploy
 - Email lookup does not verify ownership of the email address.
 - Cancellation does not verify ownership of the registration ID.
 - CloudWatch alarms will be added during Phase 4.
-- GitHub Actions CI/CD will be added during Phase 3.
+- The deployment workflow is configured but will not be executed until Phase 5.
 - The application has not yet been deployed to AWS.
 
 ## Project phases
 
 1. Infrastructure foundation — Complete
 2. API development — Complete
-3. CI/CD automation — Not started
+3. CI/CD automation — Complete
 4. Monitoring and security — Not started
 5. Deployment and optimization — Not started
