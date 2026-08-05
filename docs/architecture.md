@@ -118,12 +118,70 @@ AWS SAM validates and builds the template locally. During deployment, SAM uses C
 
 The planned development stack name is `wa-wo-event-dev`.
 
-## 12. Current limitations
+## 12. API implementation
 
-- Lambda functions currently return temporary responses.
-- DynamoDB operations have not been implemented.
-- Input validation has not been implemented.
-- CloudWatch alarms will be added during Phase 4.
-- CI/CD will be added during Phase 3.
+The four required REST operations have been implemented.
+
+### List events
+
+`GET /events` scans the Events table and follows DynamoDB pagination until every page has been retrieved.
+
+Events are sorted by date before being returned.
+
+### Register for an event
+
+`POST /register`:
+
+- Parses the JSON request body.
+- Validates the event ID, name and email.
+- Normalizes the email address.
+- Confirms that the event exists.
+- Checks event status and available seats.
+- Creates a unique registration ID.
+- Stores a confirmed registration in DynamoDB.
+
+### Find registrations
+
+`GET /registrations/{email}`:
+
+- Validates and normalizes the email address.
+- Queries the `email-index`.
+- Follows DynamoDB query pagination.
+- Sorts registrations newest first.
+
+### Cancel a registration
+
+`DELETE /registration/{id}` conditionally deletes a registration.
+
+A missing registration produces a `404` response instead of falsely reporting success.
+
+## 13. Testing
+
+The project has seventeen automated unit tests.
+
+The tests use mocked DynamoDB tables, so they do not require deployed AWS resources or create AWS charges.
+
+The tests cover:
+
+- Successful API operations.
+- DynamoDB pagination.
+- Decimal-to-JSON conversion.
+- Request validation.
+- Invalid JSON.
+- Missing events and registrations.
+- Unavailable events.
+- DynamoDB failures.
+- Correct HTTP status codes.
+
+## 14. Current limitations
+
+- The frontend is not connected to the API.
+- The API has not been tested against deployed DynamoDB tables.
+- Registration does not atomically decrease event capacity.
+- Cancellation does not restore event capacity.
+- Public email lookup does not verify email ownership.
+- Public cancellation does not verify registration ownership.
+- CloudWatch alarms have not been configured.
+- CI/CD has not been configured.
 - The infrastructure has not been deployed.
-- MFA for the everyday IAM user remains a pending security improvement.
+- MFA for the everyday IAM user remains pending.

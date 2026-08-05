@@ -133,32 +133,39 @@ Replace `your-username` with the macOS username.
 
 ## Current status
 
-The Phase 1 infrastructure:
+Phase 1 and Phase 2 are complete.
 
-- Passes strict SAM validation.
-- Builds successfully.
-- Runs all four temporary Lambda handlers locally.
-- Has not yet been deployed to AWS.
+The application now includes:
+
+- A real `GET /events` DynamoDB scan with pagination.
+- A real `POST /register` operation with input validation.
+- Event existence and availability checks.
+- Unique registration IDs and timestamps.
+- A real email-index query for registration lookup.
+- A conditional registration cancellation operation.
+- Consistent JSON and CORS response headers.
+- Safe client-facing error messages.
+- CloudWatch-compatible application logging.
+- Seventeen passing automated tests.
+- Successful SAM validation and build.
+
+The infrastructure and API have been tested locally but have not yet been deployed to AWS.
 
 ## Current limitations
 
-The Lambda handlers currently return temporary test responses. They do not yet read or write DynamoDB data.
-
-The following work will be completed in later phases:
-
-- DynamoDB application logic.
-- Request validation.
-- Error handling.
-- Automated tests.
-- GitHub Actions CI/CD.
-- CloudWatch alarms.
-- Optional SNS confirmation emails.
-- AWS deployment.
+- The frontend is not yet connected to the API.
+- Event capacity is checked but not decreased during registration.
+- Cancellation does not restore event capacity.
+- Email lookup does not verify ownership of the email address.
+- Cancellation does not verify ownership of the registration ID.
+- CloudWatch alarms will be added during Phase 4.
+- GitHub Actions CI/CD will be added during Phase 3.
+- The application has not yet been deployed to AWS.
 
 ## Project phases
 
-1. Infrastructure foundation
-2. API development
-3. CI/CD automation
-4. Monitoring and security
-5. Deployment and optimization
+1. Infrastructure foundation — Complete
+2. API development — Complete
+3. CI/CD automation — Not started
+4. Monitoring and security — Not started
+5. Deployment and optimization — Not started

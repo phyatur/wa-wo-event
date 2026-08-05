@@ -6,3 +6,5 @@ __pycache__/
 .aws-sam/
 .DS_Store
 .env
+.venv/
+.pytest_cache/
