@@ -34,7 +34,7 @@ Throttling protects Lambda, DynamoDB, and the AWS budget from sudden or excessiv
 
 ## Lambda concurrency protection
 
-Each Lambda function has a reserved concurrency limit of five.
+Reserved Lambda concurrency is intentionally not configured. The development account has a regional concurrency quota of 10, which must remain available as unreserved concurrency. API Gateway throttling remains the primary protection against excessive request traffic.
 
 This means AWS can run no more than five simultaneous copies of each function. The limit reduces the potential impact of runaway traffic or accidental request loops.
 

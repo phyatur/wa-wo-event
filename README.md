@@ -176,7 +176,6 @@ Phase 4 added:
 - Structured JSON Lambda logging.
 - Four CloudWatch log groups with 14-day retention.
 - API Gateway request throttling.
-- Lambda reserved-concurrency limits.
 - Lambda and API Gateway alarms.
 - SNS operational notifications.
 - A CloudWatch operations dashboard.
