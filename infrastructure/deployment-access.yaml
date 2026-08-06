@@ -105,6 +105,27 @@ Resources:
               - s3:PutObject
             Resource: !Sub "${DeploymentArtifactsBucket.Arn}/*"
 
+          - Sid: ReadFrontendBucket
+            Effect: Allow
+            Action:
+              - s3:GetBucketLocation
+              - s3:ListBucket
+            Resource: !Sub "arn:${AWS::Partition}:s3:::wa-wo-event-frontend-${AWS::AccountId}-${AWS::Region}"
+
+          - Sid: ManageFrontendObjects
+            Effect: Allow
+            Action:
+              - s3:DeleteObject
+              - s3:GetObject
+              - s3:PutObject
+            Resource: !Sub "arn:${AWS::Partition}:s3:::wa-wo-event-frontend-${AWS::AccountId}-${AWS::Region}/*"
+
+          - Sid: InvalidateFrontendCache
+            Effect: Allow
+            Action:
+              - cloudfront:CreateInvalidation
+            Resource: !Sub "arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/*"
+
           - Sid: ManageApplicationStack
             Effect: Allow
             Action:

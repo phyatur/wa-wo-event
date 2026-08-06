@@ -2,6 +2,11 @@ name: Deploy Development
 
 on:
   workflow_dispatch:
+    inputs:
+      alert_email:
+        description: Email address that will receive AWS monitoring alerts
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -68,6 +73,7 @@ jobs:
             --capabilities CAPABILITY_IAM \
             --role-arn "${{ vars.CLOUDFORMATION_EXECUTION_ROLE_ARN }}" \
             --region "${{ vars.AWS_REGION }}" \
+            --parameter-overrides AlertEmail="${{ inputs.alert_email }}" \
             --no-confirm-changeset \
             --no-fail-on-empty-changeset
 
@@ -77,3 +83,78 @@ jobs:
             --stack-name wa-wo-event-dev \
             --query "Stacks[0].Outputs" \
             --output table
+
+      - name: Capture application outputs
+        run: |
+          API_URL="$(aws cloudformation describe-stacks \
+            --stack-name wa-wo-event-dev \
+            --query "Stacks[0].Outputs[?OutputKey=='ApiUrl'].OutputValue | [0]" \
+            --output text)"
+
+          FRONTEND_BUCKET_NAME="$(aws cloudformation describe-stacks \
+            --stack-name wa-wo-event-dev \
+            --query "Stacks[0].Outputs[?OutputKey=='FrontendBucketName'].OutputValue | [0]" \
+            --output text)"
+
+          CLOUDFRONT_DISTRIBUTION_ID="$(aws cloudformation describe-stacks \
+            --stack-name wa-wo-event-dev \
+            --query "Stacks[0].Outputs[?OutputKey=='CloudFrontDistributionId'].OutputValue | [0]" \
+            --output text)"
+
+          FRONTEND_URL="$(aws cloudformation describe-stacks \
+            --stack-name wa-wo-event-dev \
+            --query "Stacks[0].Outputs[?OutputKey=='FrontendUrl'].OutputValue | [0]" \
+            --output text)"
+
+          if [[ -z "$API_URL" || "$API_URL" == "None" ]]; then
+            echo "ApiUrl was not found in the stack outputs."
+            exit 1
+          fi
+
+          if [[ -z "$FRONTEND_BUCKET_NAME" || "$FRONTEND_BUCKET_NAME" == "None" ]]; then
+            echo "FrontendBucketName was not found in the stack outputs."
+            exit 1
+          fi
+
+          if [[ -z "$CLOUDFRONT_DISTRIBUTION_ID" || "$CLOUDFRONT_DISTRIBUTION_ID" == "None" ]]; then
+            echo "CloudFrontDistributionId was not found in the stack outputs."
+            exit 1
+          fi
+
+          {
+            echo "DEPLOYED_API_URL=$API_URL"
+            echo "FRONTEND_BUCKET_NAME=$FRONTEND_BUCKET_NAME"
+            echo "CLOUDFRONT_DISTRIBUTION_ID=$CLOUDFRONT_DISTRIBUTION_ID"
+            echo "DEPLOYED_FRONTEND_URL=$FRONTEND_URL"
+          } >> "$GITHUB_ENV"
+
+      - name: Configure frontend API connection
+        run: |
+          printf 'window.APP_CONFIG = {\n  API_URL: "%s",\n};\n' \
+            "$DEPLOYED_API_URL" > frontend/config.js
+
+          cat frontend/config.js
+
+      - name: Upload frontend files
+        run: |
+          aws s3 sync frontend/ "s3://${FRONTEND_BUCKET_NAME}" \
+            --delete \
+            --exclude "config.js" \
+            --exclude ".DS_Store" \
+            --cache-control "public,max-age=300"
+
+          aws s3 cp frontend/config.js \
+            "s3://${FRONTEND_BUCKET_NAME}/config.js" \
+            --content-type "application/javascript" \
+            --cache-control "no-store,no-cache,must-revalidate"
+
+      - name: Clear CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" \
+            --paths "/*"
+
+      - name: Display live application address
+        run: |
+          echo "Frontend: $DEPLOYED_FRONTEND_URL"
+          echo "API: $DEPLOYED_API_URL"

@@ -514,3 +514,7 @@ Outputs:
   OperationsDashboardName:
     Description: CloudWatch operations dashboard
     Value: !Ref OperationsDashboard
+
+  CloudFrontDistributionId:
+    Description: CloudFront distribution used for cache invalidations
+    Value: !Ref FrontendDistribution
