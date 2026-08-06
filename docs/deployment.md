@@ -50,13 +50,21 @@ After uploading the files, the workflow invalidates `/*` so CloudFront retrieves
 
 The workflow can run only from `main`. Phase 5 must be merged into `main` before running these commands.
 
-Start the workflow:
+Start a deployment without email notifications:
+
+```bash
+gh workflow run deploy.yml --ref main
+```
+
+To subscribe an email address to monitoring notifications:
 
 ```bash
 gh workflow run deploy.yml \
   --ref main \
-  -f alert_email=""
+  -f alert_email="you@example.com"
 ```
+
+AWS sends a subscription-confirmation email that must be accepted before notifications are delivered.
 
 Find the newly created deployment:
 
