@@ -133,35 +133,37 @@ Replace `your-username` with the macOS username.
 
 ## Current status
 
-Phase 1 and Phase 2 are complete.
+Phases 1 through 4 are complete. Phase 5 deployment and optimization is in progress.
 
-The application now includes:
+The application includes:
 
-- A real `GET /events` DynamoDB scan with pagination.
-- A real `POST /register` operation with input validation.
-- Event existence and availability checks.
-- Unique registration IDs and timestamps.
-- A real email-index query for registration lookup.
-- A conditional registration cancellation operation.
-- Consistent JSON and CORS response headers.
-- Safe client-facing error messages.
-- CloudWatch-compatible application logging.
+- Four serverless REST API operations.
+- DynamoDB pagination, queries and conditional writes.
+- Input validation and safe client-facing errors.
+- Structured CloudWatch-compatible logging.
 - Seventeen passing automated tests.
-- Successful SAM validation and build.
+- Successful SAM linting and builds.
+- Secure GitHub Actions authentication through AWS OIDC.
+- Automated Continuous Integration.
+- Monitoring, encryption, throttling and cost controls.
+- A responsive frontend with an animated event-discovery hero.
+- Browser integration for listing, creating, finding and cancelling registrations.
+- Automated frontend configuration and S3 upload.
+- Automatic CloudFront cache invalidation after deployment.
 
-The infrastructure and API have been tested locally but have not yet been deployed to AWS.
+The application has been tested locally. The first full AWS deployment and live end-to-end verification are the remaining Phase 5 activities.
 
 ### Phase 3 — CI/CD automation
 
 Phase 3 added:
 
-- Continuous Integration for feature branches, pull requests, and `main`.
-- Automated Python tests, SAM linting, and application builds.
+- Continuous Integration for feature branches, pull requests and `main`.
+- Automated Python tests, SAM linting and application builds.
 - A protected `main` branch with required status checks.
 - Secure GitHub-to-AWS authentication using OIDC.
 - Separate GitHub Actions and CloudFormation execution roles.
 - A private, encrypted deployment-artifact bucket.
-- A manually controlled SAM deployment workflow restricted to `main`.
+- A manually controlled deployment workflow restricted to `main`.
 
 GitHub does not store permanent AWS access keys. The OIDC authentication workflow has been successfully tested.
 
@@ -171,31 +173,46 @@ Detailed documentation is available in [docs/cicd.md](docs/cicd.md).
 
 Phase 4 added:
 
-- Structured JSON logging for all Lambda functions.
+- Structured JSON Lambda logging.
 - Four CloudWatch log groups with 14-day retention.
 - API Gateway request throttling.
 - Lambda reserved-concurrency limits.
-- Combined Lambda error monitoring.
-- API Gateway 5XX monitoring.
+- Lambda and API Gateway alarms.
 - SNS operational notifications.
 - A CloudWatch operations dashboard.
-- Explicit DynamoDB and S3 encryption.
+- DynamoDB and S3 encryption.
 - S3 versioning and lifecycle cost controls.
-
-These resources are defined in the SAM template and will become active during Phase 5 deployment.
 
 Detailed documentation is available in [docs/monitoring-security.md](docs/monitoring-security.md).
 
+### Phase 5 — Deployment and optimization
+
+Phase 5 implementation currently includes:
+
+- A responsive event-discovery frontend.
+- An AppLlama-inspired animated hero built with CSS.
+- Safe browser-side rendering using DOM elements and `textContent`.
+- Integration with all four REST API operations.
+- Runtime API configuration through `frontend/config.js`.
+- Automatic frontend upload to the private S3 origin bucket.
+- Separate no-cache handling for the runtime configuration.
+- Automatic CloudFront cache invalidation.
+- Least-privilege frontend publishing permissions for GitHub Actions.
+
+The first live deployment and production verification are next.
+
+Detailed deployment instructions are available in [docs/deployment.md](docs/deployment.md).
+
 ## Current limitations
 
-- The frontend is not yet connected to the API.
-- Event capacity is checked but not decreased during registration.
+- The application has not yet completed its first live deployment.
+- Deployed API operations have not yet been tested against the live DynamoDB tables.
+- Event capacity is checked but not atomically decreased during registration.
 - Cancellation does not restore event capacity.
 - Email lookup does not verify ownership of the email address.
 - Cancellation does not verify ownership of the registration ID.
-- CloudWatch alarms and dashboards are defined but will become active during Phase 5 deployment.
-- The deployment workflow is configured but will not be executed until Phase 5.
-- The application has not yet been deployed to AWS.
+- Monitoring resources will not produce operational data until deployment.
+- MFA for the everyday IAM user remains pending.
 
 ## Project phases
 
@@ -203,4 +220,4 @@ Detailed documentation is available in [docs/monitoring-security.md](docs/monito
 2. API development — Complete
 3. CI/CD automation — Complete
 4. Monitoring and security — Complete
-5. Deployment and optimization — Not started
+5. Deployment and optimization — In progress
