@@ -65,17 +65,28 @@ jobs:
         run: aws sts get-caller-identity --query Arn --output text
 
       - name: Deploy development stack
+        env:
+          ALERT_EMAIL: ${{ inputs.alert_email }}
         run: |
-          sam deploy \
-            --template-file .aws-sam/build/template.yaml \
-            --stack-name wa-wo-event-dev \
-            --s3-bucket "${{ vars.SAM_ARTIFACT_BUCKET }}" \
-            --capabilities CAPABILITY_IAM \
-            --role-arn "${{ vars.CLOUDFORMATION_EXECUTION_ROLE_ARN }}" \
-            --region "${{ vars.AWS_REGION }}" \
-            --parameter-overrides AlertEmail="${{ inputs.alert_email }}" \
-            --no-confirm-changeset \
+          DEPLOY_ARGUMENTS=(
+            --template-file ".aws-sam/build/template.yaml"
+            --stack-name "wa-wo-event-dev"
+            --s3-bucket "${{ vars.SAM_ARTIFACT_BUCKET }}"
+            --capabilities "CAPABILITY_IAM"
+            --role-arn "${{ vars.CLOUDFORMATION_EXECUTION_ROLE_ARN }}"
+            --region "${{ vars.AWS_REGION }}"
+            --no-confirm-changeset
             --no-fail-on-empty-changeset
+          )
+
+          if [[ -n "$ALERT_EMAIL" ]]; then
+            DEPLOY_ARGUMENTS+=(
+              --parameter-overrides
+              "AlertEmail=$ALERT_EMAIL"
+            )
+          fi
+
+          sam deploy "${DEPLOY_ARGUMENTS[@]}"i
 
       - name: Display deployment outputs
         run: |
