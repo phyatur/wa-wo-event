@@ -3,13 +3,253 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Event Registration System</title>
+
+  <meta
+    name="description"
+    content="Discover, register for and manage events with Wá wo event."
+  >
+
+  <title>Wá wo event</title>
+
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <main>
-    <h1>Event Registration System</h1>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Wá wo event home">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span>Wá wo event</span>
+    </a>
+
+    <nav class="site-navigation" aria-label="Primary navigation">
+      <a href="#events">Events</a>
+      <a href="#register">Register</a>
+      <a href="#manage">Manage</a>
+    </nav>
+
+    <a class="header-action" href="#events">Explore events</a>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="floating-tickets" aria-hidden="true">
+        <div class="floating-ticket ticket-one">
+          <span>05 AUG</span>
+          <strong>ACCRA</strong>
+        </div>
+
+        <div class="floating-ticket ticket-two">
+          <span>LIVE</span>
+          <strong>MUSIC</strong>
+        </div>
+
+        <div class="floating-ticket ticket-three">
+          <span>12 AUG</span>
+          <strong>ART</strong>
+        </div>
+
+        <div class="floating-ticket ticket-four">
+          <span>WORKSHOP</span>
+          <strong>CREATE</strong>
+        </div>
+
+        <div class="floating-ticket ticket-five">
+          <span>23 AUG</span>
+          <strong>KUMASI</strong>
+        </div>
+
+        <div class="floating-ticket ticket-six">
+          <span>COMMUNITY</span>
+          <strong>MEET</strong>
+        </div>
+
+        <div class="floating-ticket ticket-seven">
+          <span>30 AUG</span>
+          <strong>OSU</strong>
+        </div>
+
+        <div class="floating-ticket ticket-eight">
+          <span>WÁ WO</span>
+          <strong>2026</strong>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-symbol" aria-hidden="true">
+          <span>W</span>
+        </div>
+
+        <p class="hero-eyebrow">Discover your next experience</p>
+
+        <h1 id="hero-heading">
+          Find events worth
+          <span>showing up for.</span>
+        </h1>
+
+        <p class="hero-description">
+          Discover upcoming events, reserve your place and manage your
+          registrations in one simple space.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#events">
+            Explore events
+          </a>
+
+          <a class="button button-secondary" href="#register">
+            Register now
+          </a>
+        </div>
+      </div>
+
+      <a class="scroll-indicator" href="#events">
+        Scroll to explore
+        <span aria-hidden="true">↓</span>
+      </a>
+    </section>
+
+    <section class="page-section events-section" id="events">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">Upcoming experiences</p>
+          <h2>Explore events</h2>
+        </div>
+
+        <button
+          class="button button-outline"
+          id="refresh-events"
+          type="button"
+        >
+          Refresh events
+        </button>
+      </div>
+
+      <p
+        class="status-message"
+        id="events-status"
+        role="status"
+        aria-live="polite"
+      >
+        Events will appear here after connecting to AWS.
+      </p>
+
+      <div class="event-grid" id="events-grid"></div>
+    </section>
+
+    <section class="page-section registration-section" id="register">
+      <div class="section-introduction">
+        <p class="section-label">Reserve your place</p>
+        <h2>Register for an event</h2>
+
+        <p>
+          Select an available event and provide your contact details.
+        </p>
+      </div>
+
+      <form class="form-card" id="registration-form">
+        <div class="field">
+          <label for="event-select">Event</label>
+
+          <select id="event-select" name="eventId" required>
+            <option value="">Choose an event</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="registration-name">Full name</label>
+
+          <input
+            id="registration-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            placeholder="Enter your full name"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="registration-email">Email address</label>
+
+          <input
+            id="registration-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+          >
+        </div>
+
+        <button class="button button-primary button-full" type="submit">
+          Complete registration
+        </button>
+
+        <p
+          class="form-feedback"
+          id="registration-feedback"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </form>
+    </section>
+
+    <section class="page-section manage-section" id="manage">
+      <div class="section-introduction">
+        <p class="section-label">Your bookings</p>
+        <h2>Manage registrations</h2>
+
+        <p>
+          Enter the email address you used during registration.
+        </p>
+      </div>
+
+      <form class="lookup-form" id="lookup-form">
+        <label class="visually-hidden" for="lookup-email">
+          Registration email
+        </label>
+
+        <input
+          id="lookup-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+        >
+
+        <button class="button button-dark" type="submit">
+          Find registrations
+        </button>
+      </form>
+
+      <p
+        class="status-message"
+        id="registrations-status"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <div class="registration-list" id="registrations-list"></div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span>Wá wo event</span>
+    </a>
+
+    <p>Serverless event registration powered by AWS.</p>
+
+    <a href="#">Back to top ↑</a>
+  </footer>
+
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

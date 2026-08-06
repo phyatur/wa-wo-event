@@ -210,15 +210,37 @@ DynamoDB and the frontend S3 bucket use encryption at rest. The S3 bucket also u
 
 See [monitoring and security](monitoring-security.md) for detailed settings and the Phase 5 verification plan.
 
-## 16. Current limitations
+## 16. Deployment and frontend delivery
 
-- The frontend is not connected to the API.
-- The API has not been tested against deployed DynamoDB tables.
+The frontend consists of static HTML, CSS, JavaScript and a runtime configuration file.
+
+The source version of `frontend/config.js` contains an empty API URL. This prevents a developer-specific or account-specific URL from being permanently stored in the repository.
+
+During deployment, GitHub Actions:
+
+1. Authenticates to AWS using OIDC.
+2. runs the automated tests;
+3. validates and builds the SAM application;
+4. deploys the `wa-wo-event-dev` CloudFormation stack;
+5. reads the API, S3 and CloudFront stack outputs;
+6. generates `frontend/config.js` with the deployed API URL;
+7. uploads the frontend files to the private S3 bucket;
+8. gives `config.js` a no-cache policy;
+9. creates a CloudFront invalidation.
+
+CloudFront is the public entry point for the frontend. The S3 bucket remains private and permits reads through CloudFront Origin Access Control.
+
+The GitHub Actions role can manage objects only in the project frontend bucket. Its only CloudFront write permission is creating cache invalidations.
+
+See [deployment and verification](deployment.md) for the deployment process and live testing checklist.
+
+## 17. Current limitations
+
+- The first live application deployment is pending.
+- The API has not yet been tested against deployed DynamoDB tables.
 - Registration does not atomically decrease event capacity.
 - Cancellation does not restore event capacity.
 - Public email lookup does not verify email ownership.
 - Public cancellation does not verify registration ownership.
-- Monitoring resources are configured but will not produce data until the application is deployed.
-- CI/CD is configured, but the application deployment is intentionally deferred until Phase 5.
-- The infrastructure has not been deployed.
+- Monitoring resources will not produce operational data until deployment.
 - MFA for the everyday IAM user remains pending.
