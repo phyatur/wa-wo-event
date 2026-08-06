@@ -133,7 +133,7 @@ Replace `your-username` with the macOS username.
 
 ## Current status
 
-Phases 1 through 4 are complete. Phase 5 deployment and optimization is in progress.
+All five project phases are complete. The development application is deployed and operational in AWS.
 
 The application includes:
 
@@ -151,7 +151,7 @@ The application includes:
 - Automated frontend configuration and S3 upload.
 - Automatic CloudFront cache invalidation after deployment.
 
-The application has been tested locally. The first full AWS deployment and live end-to-end verification are the remaining Phase 5 activities.
+The application has been deployed to AWS and verified end to end through the live CloudFront frontend and API Gateway API.
 
 ### Phase 3 — CI/CD automation
 
@@ -186,7 +186,7 @@ Detailed documentation is available in [docs/monitoring-security.md](docs/monito
 
 ### Phase 5 — Deployment and optimization
 
-Phase 5 implementation currently includes:
+Phase 5 completed:
 
 - A responsive event-discovery frontend.
 - An AppLlama-inspired animated hero built with CSS.
@@ -197,21 +197,22 @@ Phase 5 implementation currently includes:
 - Separate no-cache handling for the runtime configuration.
 - Automatic CloudFront cache invalidation.
 - Least-privilege frontend publishing permissions for GitHub Actions.
+- A successful SAM deployment to AWS `us-east-1`.
+- Four reproducible demonstration events.
+- Live verification of event listing, registration, lookup and cancellation.
+- Verified CloudWatch alarms and operations dashboard.
+- A least-privilege `dynamodb:DeleteItem` permission for cancellation.
 
-The first live deployment and production verification are next.
+The CloudFront frontend, all four API operations, DynamoDB persistence, CloudWatch monitoring and automated deployment workflow have been verified successfully.
 
 Detailed deployment instructions are available in [docs/deployment.md](docs/deployment.md).
 
 ## Current limitations
 
-- The application has not yet completed its first live deployment.
-- Deployed API operations have not yet been tested against the live DynamoDB tables.
 - Event capacity is checked but not atomically decreased during registration.
 - Cancellation does not restore event capacity.
 - Email lookup does not verify ownership of the email address.
 - Cancellation does not verify ownership of the registration ID.
-- Monitoring resources will not produce operational data until deployment.
-- MFA for the everyday IAM user remains pending.
 
 ## Project phases
 
@@ -219,4 +220,4 @@ Detailed deployment instructions are available in [docs/deployment.md](docs/depl
 2. API development — Complete
 3. CI/CD automation — Complete
 4. Monitoring and security — Complete
-5. Deployment and optimization — In progress
+5. Deployment and optimization — Complete

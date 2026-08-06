@@ -46,9 +46,23 @@ Normal frontend files use a short cache period. `config.js` uses a no-cache poli
 
 After uploading the files, the workflow invalidates `/*` so CloudFront retrieves the newest version.
 
+## Deployment status
+
+The initial development deployment completed successfully in AWS `us-east-1`.
+
+Live verification confirmed:
+
+- CloudFront delivery of the responsive frontend.
+- Event retrieval from DynamoDB.
+- Registration creation.
+- Registration lookup through the email index.
+- Registration cancellation.
+- CloudWatch Lambda and API alarms in the `OK` state.
+- Availability of the `wa-wo-event-dev` operations dashboard.
+
 ## Starting a deployment
 
-The workflow can run only from `main`. Phase 5 must be merged into `main` before running these commands.
+The workflow runs only from `main`. The following commands redeploy the existing development environment after an approved change is merged.
 
 Start a deployment without email notifications:
 

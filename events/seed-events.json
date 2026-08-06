@@ -1,0 +1,112 @@
+{
+  "wa-wo-event-events-dev": [
+    {
+      "PutRequest": {
+        "Item": {
+          "eventId": {
+            "S": "evt-accra-creative-night"
+          },
+          "title": {
+            "S": "Accra Creative Night"
+          },
+          "description": {
+            "S": "An evening of visual art, live music and creative conversations."
+          },
+          "date": {
+            "S": "2026-08-22T18:00:00Z"
+          },
+          "location": {
+            "S": "Nubuke Foundation, Accra"
+          },
+          "availableSeats": {
+            "N": "80"
+          },
+          "status": {
+            "S": "AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "eventId": {
+            "S": "evt-kumasi-tech-meetup"
+          },
+          "title": {
+            "S": "Kumasi Tech Meetup"
+          },
+          "description": {
+            "S": "A community meetup for developers, designers and cloud enthusiasts."
+          },
+          "date": {
+            "S": "2026-09-05T10:00:00Z"
+          },
+          "location": {
+            "S": "Kumasi Hive, Kumasi"
+          },
+          "availableSeats": {
+            "N": "60"
+          },
+          "status": {
+            "S": "AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "eventId": {
+            "S": "evt-cape-coast-culture"
+          },
+          "title": {
+            "S": "Cape Coast Culture Festival"
+          },
+          "description": {
+            "S": "A celebration of Ghanaian culture, food, music and storytelling."
+          },
+          "date": {
+            "S": "2026-09-19T14:00:00Z"
+          },
+          "location": {
+            "S": "Victoria Park, Cape Coast"
+          },
+          "availableSeats": {
+            "N": "150"
+          },
+          "status": {
+            "S": "AVAILABLE"
+          }
+        }
+      }
+    },
+    {
+      "PutRequest": {
+        "Item": {
+          "eventId": {
+            "S": "evt-osu-food-music"
+          },
+          "title": {
+            "S": "Osu Food and Music Evening"
+          },
+          "description": {
+            "S": "An outdoor evening featuring local food vendors and live performers."
+          },
+          "date": {
+            "S": "2026-10-03T17:00:00Z"
+          },
+          "location": {
+            "S": "Oxford Street, Osu"
+          },
+          "availableSeats": {
+            "N": "120"
+          },
+          "status": {
+            "S": "AVAILABLE"
+          }
+        }
+      }
+    }
+  ]
+}
