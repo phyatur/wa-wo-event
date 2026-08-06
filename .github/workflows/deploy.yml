@@ -86,7 +86,7 @@ jobs:
             )
           fi
 
-          sam deploy "${DEPLOY_ARGUMENTS[@]}"i
+          sam deploy "${DEPLOY_ARGUMENTS[@]}"
 
       - name: Display deployment outputs
         run: |
