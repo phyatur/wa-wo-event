@@ -192,7 +192,7 @@ The OIDC trust policy permits authentication only from the permanent identity of
 
 SAM deployment packages are stored in a private, encrypted, versioned S3 artifact bucket. Old deployment artifacts are removed automatically through an S3 lifecycle rule.
 
-The deployment workflow is manually triggered and restricted to `main`. It will be executed during Phase 5.
+The deployment workflow is manually triggered and restricted to `main`. It successfully deployed the development application during Phase 5 and remains available for controlled updates.
 
 See [CI/CD architecture](cicd.md) for the detailed workflow.
 
@@ -208,7 +208,7 @@ The CloudWatch operations dashboard displays Lambda invocations, Lambda errors, 
 
 DynamoDB and the frontend S3 bucket use encryption at rest. The S3 bucket also uses versioning, lifecycle cleanup, public-access blocking, CloudFront Origin Access Control, and HTTPS redirection.
 
-See [monitoring and security](monitoring-security.md) for detailed settings and the Phase 5 verification plan.
+See [monitoring and security](monitoring-security.md) for detailed settings and live verification results.
 
 ## 16. Deployment and frontend delivery
 
@@ -236,11 +236,7 @@ See [deployment and verification](deployment.md) for the deployment process and 
 
 ## 17. Current limitations
 
-- The first live application deployment is pending.
-- The API has not yet been tested against deployed DynamoDB tables.
 - Registration does not atomically decrease event capacity.
 - Cancellation does not restore event capacity.
 - Public email lookup does not verify email ownership.
 - Public cancellation does not verify registration ownership.
-- Monitoring resources will not produce operational data until deployment.
-- MFA for the everyday IAM user remains pending.
