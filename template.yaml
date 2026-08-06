@@ -114,8 +114,13 @@ Resources:
         Variables:
           REGISTRATIONS_TABLE: !Ref RegistrationsTable
       Policies:
-        - DynamoDBWritePolicy:
-            TableName: !Ref RegistrationsTable
+        - Version: "2012-10-17"
+          Statement:
+            - Sid: DeleteRegistration
+              Effect: Allow
+              Action:
+                - dynamodb:DeleteItem
+              Resource: !GetAtt RegistrationsTable.Arn
       Events:
         CancelRegistration:
           Type: Api
@@ -461,7 +466,7 @@ Resources:
       KeySchema:
         - AttributeName: eventId
           KeyType: HASH
-  
+
   RegistrationsTable:
     Type: AWS::DynamoDB::Table
     Properties:
