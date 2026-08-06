@@ -200,7 +200,7 @@ See [CI/CD architecture](cicd.md) for the detailed workflow.
 
 Lambda emits structured JSON logs to four dedicated CloudWatch log groups. Log retention is limited to 14 days.
 
-API Gateway limits traffic to 10 requests per second with a burst capacity of 20 requests. Each Lambda function has a reserved-concurrency limit of five.
+API Gateway limits traffic to 10 requests per second with a burst capacity of 20 requests. Lambda uses the shared regional concurrency pool because the development account has a concurrency quota of 10, which must remain available as unreserved concurrency.
 
 A combined Lambda error alarm monitors all four functions, while a separate alarm monitors API Gateway 5XX responses. Both alarms publish to an SNS topic that supports an optional email subscription.
 

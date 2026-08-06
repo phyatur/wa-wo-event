@@ -19,7 +19,6 @@ Globals:
     Runtime: python3.11
     MemorySize: 128
     Timeout: 10
-    ReservedConcurrentExecutions: 5
     LoggingConfig:
       LogFormat: JSON
       ApplicationLogLevel: INFO
