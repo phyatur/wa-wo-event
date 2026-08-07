@@ -177,12 +177,10 @@ a {
   width: min(70rem, 90vw);
   height: 38rem;
   border-radius: 50%;
-  background: radial-gradient(
-    ellipse,
-    rgba(243, 223, 202, 0.08),
-    rgba(142, 124, 255, 0.03) 45%,
-    transparent 72%
-  );
+  background: radial-gradient(ellipse,
+      rgba(243, 223, 202, 0.08),
+      rgba(142, 124, 255, 0.03) 45%,
+      transparent 72%);
   filter: blur(20px);
 }
 
@@ -192,12 +190,10 @@ a {
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: radial-gradient(
-    circle at center,
-    transparent 20%,
-    rgba(16, 16, 16, 0.18) 48%,
-    var(--black) 88%
-  );
+  background: radial-gradient(circle at center,
+      transparent 20%,
+      rgba(16, 16, 16, 0.18) 48%,
+      var(--black) 88%);
   content: "";
   pointer-events: none;
 }
@@ -285,11 +281,59 @@ a {
    Floating ticket animation
    ========================================================= */
 
-.floating-tickets {
+/* .floating-tickets {
   position: absolute;
   z-index: 1;
   inset: 0;
   pointer-events: none;
+} */
+
+/* .floating-tickets {
+  position: absolute;
+  z-index: 1;
+
+  width: 120%;
+  height: 120%;
+
+  top: 50%;
+  left: 50%;
+
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+
+  animation: rotate-tickets 45s linear infinite;
+
+  pointer-events: none;
+} */
+/* 
+@keyframes rotate-tickets {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+} */
+
+/* .floating-tickets {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floating-ticket {
+  offset-path: circle(46% 42% at 50% 50%);
+  offset-rotate: 0deg;
+
+  animation: orbit-ticket 45s linear infinite;
+}
+
+@keyframes orbit-ticket {
+  to {
+    offset-distance: 100%;
+  }
 }
 
 .floating-ticket {
@@ -302,15 +346,68 @@ a {
   padding: 0.8rem;
   border: 1px solid var(--border-dark);
   border-radius: 0.9rem;
+  background: linear-gradient(145deg,
+      rgba(48, 48, 48, 0.84),
+      rgba(24, 24, 24, 0.84));
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.3);
+  color: rgba(255, 255, 255, 0.55);
+  opacity: 0.5;
+  backdrop-filter: blur(8px);
+} */
+
+.floating-tickets {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.floating-ticket {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  display: flex;
+  width: 8rem;
+  height: 5.25rem;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.8rem;
+  border: 1px solid var(--border-dark);
+  border-radius: 0.9rem;
+
   background: linear-gradient(
     145deg,
     rgba(48, 48, 48, 0.84),
     rgba(24, 24, 24, 0.84)
   );
+
   box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.3);
   color: rgba(255, 255, 255, 0.55);
   opacity: 0.5;
   backdrop-filter: blur(8px);
+
+  /* circular orbit */
+  offset-path: circle(42% at 50% 50%);
+  offset-rotate: 0deg;
+  offset-distance: 0%;
+
+  animation: orbit-ticket 45s linear infinite;
+}
+
+.floating-ticket span {
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+}
+
+.floating-ticket strong {
+  font-size: 0.85rem;
+}
+
+@keyframes orbit-ticket {
+  to {
+    offset-distance: 100%;
+  }
 }
 
 .floating-ticket span {
@@ -323,72 +420,100 @@ a {
 }
 
 .ticket-one {
-  top: 14%;
-  left: 4%;
-  animation: float-one 10s ease-in-out infinite alternate;
+  /* top: 14%;
+  left: 4%; */
+  rotate: -7deg;
+  animation-delay: 0s;
+  /* animation: float-one 10s ease-in-out infinite alternate; */
 }
 
 .ticket-two {
-  top: 10%;
-  left: 25%;
-  animation: float-two 12s ease-in-out infinite alternate;
+  /* top: 10%;
+  left: 25%; */
+  rotate: 8deg;
+  animation-delay: -5s;
+
+  /* animation: float-two 12s ease-in-out infinite alternate; */
 }
 
 .ticket-three {
-  top: 15%;
-  right: 18%;
-  animation: float-three 9s ease-in-out infinite alternate;
+  /* top: 15%;
+  right: 18%; */
+  rotate: -5deg;
+  animation-delay: -10s;
+
+  /* animation: float-three 9s ease-in-out infinite alternate; */
 }
 
 .ticket-four {
-  top: 27%;
-  right: -2%;
-  animation: float-one 13s ease-in-out infinite alternate-reverse;
+  /* top: 27%;
+  right: -2%; */
+  rotate: -8deg;
+  animation-delay: -15s;
+
+  /* animation: float-one 13s ease-in-out infinite alternate-reverse; */
 }
 
 .ticket-five {
-  bottom: 15%;
-  left: 3%;
-  animation: float-three 11s ease-in-out infinite alternate;
+  /* bottom: 15%;
+  left: 3%; */
+  rotate: -6deg;
+  animation-delay: -20s;
+
+  /* animation: float-three 11s ease-in-out infinite alternate; */
 }
 
 .ticket-six {
-  bottom: 7%;
-  left: 23%;
-  animation: float-two 14s ease-in-out infinite alternate-reverse;
+  /* bottom: 7%;
+  left: 23%; */
+  rotate: 7deg;
+  animation-delay: -25s;
+
+  /* animation: float-two 14s ease-in-out infinite alternate-reverse; */
 }
 
 .ticket-seven {
-  right: 7%;
-  bottom: 10%;
-  animation: float-one 12s ease-in-out infinite alternate;
+  /* right: 7%;
+  bottom: 10%; */
+  rotate: -6deg;
+  animation-delay: -30s;
+
+  /* animation: float-one 12s ease-in-out infinite alternate; */
 }
 
 .ticket-eight {
-  top: 48%;
-  right: 10%;
-  animation: float-three 10s ease-in-out infinite alternate-reverse;
+  /* top: 48%;
+  right: 10%; */
+  rotate: 5deg;
+  animation-delay: -35s;
+
+  /* animation: float-three 10s ease-in-out infinite alternate-reverse; */
 }
+
+
+
+
+
+
+
+
+
 
 .ticket-two,
 .ticket-six {
-  background: linear-gradient(
-    145deg,
-    rgba(142, 124, 255, 0.3),
-    rgba(25, 25, 25, 0.85)
-  );
+  background: linear-gradient(145deg,
+      rgba(142, 124, 255, 0.3),
+      rgba(25, 25, 25, 0.85));
 }
 
 .ticket-three,
 .ticket-seven {
-  background: linear-gradient(
-    145deg,
-    rgba(243, 223, 202, 0.2),
-    rgba(25, 25, 25, 0.85)
-  );
+  background: linear-gradient(145deg,
+      rgba(243, 223, 202, 0.2),
+      rgba(25, 25, 25, 0.85));
 }
 
-@keyframes float-one {
+/* @keyframes float-one {
   from {
     transform: translate3d(0, -1rem, 0) rotate(-12deg);
   }
@@ -416,7 +541,7 @@ a {
   to {
     transform: translate3d(-1.5rem, -2rem, 0) rotate(12deg);
   }
-}
+} */
 
 /* =========================================================
    Buttons
@@ -509,7 +634,7 @@ a {
   line-height: 0.95;
 }
 
-.section-introduction > p:last-child {
+.section-introduction>p:last-child {
   max-width: 34rem;
   color: #686868;
 }
@@ -650,7 +775,7 @@ a {
   font-size: 0.8rem;
 }
 
-.site-footer > a:last-child {
+.site-footer>a:last-child {
   justify-self: end;
   color: var(--cream);
 }
@@ -698,7 +823,7 @@ a {
     grid-template-columns: 1fr;
   }
 
-  .site-footer > a:last-child {
+  .site-footer>a:last-child {
     justify-self: start;
   }
 }
