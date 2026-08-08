@@ -427,6 +427,86 @@ a {
       rgba(25, 25, 25, 0.85));
 }
 
+/* outer ring */
+.outer-ring {
+  width: 62rem;
+  height: 62rem;
+
+  animation-duration: 65s;
+  animation-direction: reverse;
+}
+
+.outer-ring .floating-ticket {
+  width: 7rem;
+  height: 4.6rem;
+
+  opacity: 0.28;
+}
+
+.outer-ticket-one {
+  transform:
+    translate(-50%, -50%)
+    rotate(0deg)
+    translateX(28rem)
+    rotate(-5deg);
+}
+
+.outer-ticket-two {
+  transform:
+    translate(-50%, -50%)
+    rotate(45deg)
+    translateX(28rem)
+    rotate(7deg);
+}
+
+.outer-ticket-three {
+  transform:
+    translate(-50%, -50%)
+    rotate(90deg)
+    translateX(28rem)
+    rotate(-8deg);
+}
+
+.outer-ticket-four {
+  transform:
+    translate(-50%, -50%)
+    rotate(135deg)
+    translateX(28rem)
+    rotate(5deg);
+}
+
+.outer-ticket-five {
+  transform:
+    translate(-50%, -50%)
+    rotate(180deg)
+    translateX(28rem)
+    rotate(-7deg);
+}
+
+.outer-ticket-six {
+  transform:
+    translate(-50%, -50%)
+    rotate(225deg)
+    translateX(28rem)
+    rotate(6deg);
+}
+
+.outer-ticket-seven {
+  transform:
+    translate(-50%, -50%)
+    rotate(270deg)
+    translateX(28rem)
+    rotate(-4deg);
+}
+
+.outer-ticket-eight {
+  transform:
+    translate(-50%, -50%)
+    rotate(315deg)
+    translateX(28rem)
+    rotate(8deg);
+}
+
 
 /* =========================================================
    Buttons

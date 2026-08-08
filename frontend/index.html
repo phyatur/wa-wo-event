@@ -1,12 +1,10 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta
-    name="description"
-    content="Discover, register for and manage events with Wá wo event."
-  >
+  <meta name="description" content="Discover, register for and manage events with Wá wo event.">
   <title>Wá wo event</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -75,6 +73,48 @@
         </div>
       </div>
 
+      <div class="floating-tickets outer-ring" aria-hidden="true">
+        <div class="floating-ticket outer-ticket-one">
+          <span>DESIGN</span>
+          <strong>ACCRA</strong>
+        </div>
+
+        <div class="floating-ticket outer-ticket-two">
+          <span>FRIDAY</span>
+          <strong>LIVE</strong>
+        </div>
+
+        <div class="floating-ticket outer-ticket-three">
+          <span>14 AUG</span>
+          <strong>OSU</strong>
+        </div>
+
+        <div class="floating-ticket outer-ticket-four">
+          <span>SOCIAL</span>
+          <strong>CONNECT</strong>
+        </div>
+
+        <div class="floating-ticket outer-ticket-five">
+          <span>WÁ WO</span>
+          <strong>NIGHTS</strong>
+        </div>
+
+        <div class="floating-ticket outer-ticket-six">
+          <span>28 AUG</span>
+          <strong>KUMASI</strong>
+        </div>
+
+        <div class="floating-ticket outer-ticket-seven">
+          <span>CREATIVE</span>
+          <strong>MEET</strong>
+        </div>
+
+        <div class="floating-ticket outer-ticket-eight">
+          <span>WEEKEND</span>
+          <strong>VIBES</strong>
+        </div>
+      </div>
+
       <div class="hero-content">
         <div class="hero-symbol" aria-hidden="true">
           <span>W</span>
@@ -116,21 +156,12 @@
           <h2>Explore events</h2>
         </div>
 
-        <button
-          class="button button-outline"
-          id="refresh-events"
-          type="button"
-        >
+        <button class="button button-outline" id="refresh-events" type="button">
           Refresh events
         </button>
       </div>
 
-      <p
-        class="status-message"
-        id="events-status"
-        role="status"
-        aria-live="polite"
-      >
+      <p class="status-message" id="events-status" role="status" aria-live="polite">
         Events will appear here after connecting to AWS.
       </p>
 
@@ -159,39 +190,22 @@
         <div class="field">
           <label for="registration-name">Full name</label>
 
-          <input
-            id="registration-name"
-            name="name"
-            type="text"
-            autocomplete="name"
-            placeholder="Enter your full name"
-            required
-          >
+          <input id="registration-name" name="name" type="text" autocomplete="name" placeholder="Enter your full name"
+            required>
         </div>
 
         <div class="field">
           <label for="registration-email">Email address</label>
 
-          <input
-            id="registration-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            placeholder="you@example.com"
-            required
-          >
+          <input id="registration-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"
+            required>
         </div>
 
         <button class="button button-primary button-full" type="submit">
           Complete registration
         </button>
 
-        <p
-          class="form-feedback"
-          id="registration-feedback"
-          role="status"
-          aria-live="polite"
-        ></p>
+        <p class="form-feedback" id="registration-feedback" role="status" aria-live="polite"></p>
       </form>
     </section>
 
@@ -210,26 +224,14 @@
           Registration email
         </label>
 
-        <input
-          id="lookup-email"
-          name="email"
-          type="email"
-          autocomplete="email"
-          placeholder="you@example.com"
-          required
-        >
+        <input id="lookup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
 
         <button class="button button-dark" type="submit">
           Find registrations
         </button>
       </form>
 
-      <p
-        class="status-message"
-        id="registrations-status"
-        role="status"
-        aria-live="polite"
-      ></p>
+      <p class="status-message" id="registrations-status" role="status" aria-live="polite"></p>
 
       <div class="registration-list" id="registrations-list"></div>
     </section>
@@ -249,4 +251,5 @@
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
+
 </html>
