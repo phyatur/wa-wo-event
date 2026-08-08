@@ -454,7 +454,7 @@ a {
 .outer-ticket-two {
   transform:
     translate(-50%, -50%)
-    rotate(45deg)
+    rotate(22.5deg)
     translateX(28rem)
     rotate(7deg);
 }
@@ -462,7 +462,7 @@ a {
 .outer-ticket-three {
   transform:
     translate(-50%, -50%)
-    rotate(90deg)
+    rotate(45deg)
     translateX(28rem)
     rotate(-8deg);
 }
@@ -470,7 +470,7 @@ a {
 .outer-ticket-four {
   transform:
     translate(-50%, -50%)
-    rotate(135deg)
+    rotate(67.5deg)
     translateX(28rem)
     rotate(5deg);
 }
@@ -478,7 +478,7 @@ a {
 .outer-ticket-five {
   transform:
     translate(-50%, -50%)
-    rotate(180deg)
+    rotate(90deg)
     translateX(28rem)
     rotate(-7deg);
 }
@@ -486,7 +486,7 @@ a {
 .outer-ticket-six {
   transform:
     translate(-50%, -50%)
-    rotate(225deg)
+    rotate(112.5deg)
     translateX(28rem)
     rotate(6deg);
 }
@@ -494,7 +494,7 @@ a {
 .outer-ticket-seven {
   transform:
     translate(-50%, -50%)
-    rotate(270deg)
+    rotate(135deg)
     translateX(28rem)
     rotate(-4deg);
 }
@@ -502,9 +502,73 @@ a {
 .outer-ticket-eight {
   transform:
     translate(-50%, -50%)
-    rotate(315deg)
+    rotate(157.5deg)
     translateX(28rem)
     rotate(8deg);
+}
+
+.outer-ticket-nine {
+  transform:
+    translate(-50%, -50%)
+    rotate(180deg)
+    translateX(28rem)
+    rotate(-6deg);
+}
+
+.outer-ticket-ten {
+  transform:
+    translate(-50%, -50%)
+    rotate(202.5deg)
+    translateX(28rem)
+    rotate(5deg);
+}
+
+.outer-ticket-eleven {
+  transform:
+    translate(-50%, -50%)
+    rotate(225deg)
+    translateX(28rem)
+    rotate(-8deg);
+}
+
+.outer-ticket-twelve {
+  transform:
+    translate(-50%, -50%)
+    rotate(247.5deg)
+    translateX(28rem)
+    rotate(6deg);
+}
+
+.outer-ticket-thirteen {
+  transform:
+    translate(-50%, -50%)
+    rotate(270deg)
+    translateX(28rem)
+    rotate(-5deg);
+}
+
+.outer-ticket-fourteen {
+  transform:
+    translate(-50%, -50%)
+    rotate(292.5deg)
+    translateX(28rem)
+    rotate(8deg);
+}
+
+.outer-ticket-fifteen {
+  transform:
+    translate(-50%, -50%)
+    rotate(315deg)
+    translateX(28rem)
+    rotate(-7deg);
+}
+
+.outer-ticket-sixteen {
+  transform:
+    translate(-50%, -50%)
+    rotate(337.5deg)
+    translateX(28rem)
+    rotate(5deg);
 }
 
 
