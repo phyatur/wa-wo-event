@@ -280,92 +280,29 @@ a {
 /* =========================================================
    Floating ticket animation
    ========================================================= */
-
-/* .floating-tickets {
+.floating-tickets {
   position: absolute;
   z-index: 1;
-  inset: 0;
-  pointer-events: none;
-} */
-
-/* .floating-tickets {
-  position: absolute;
-  z-index: 1;
-
-  width: 120%;
-  height: 120%;
 
   top: 50%;
   left: 50%;
 
+  width: 42rem;
+  height: 42rem;
+
   transform: translate(-50%, -50%);
-  transform-origin: center;
+  transform-origin: center center;
 
   animation: rotate-tickets 45s linear infinite;
 
   pointer-events: none;
-} */
-/* 
-@keyframes rotate-tickets {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-} */
-
-/* .floating-tickets {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  pointer-events: none;
-}
-
-.floating-ticket {
-  offset-path: circle(46% 42% at 50% 50%);
-  offset-rotate: 0deg;
-
-  animation: orbit-ticket 45s linear infinite;
-}
-
-@keyframes orbit-ticket {
-  to {
-    offset-distance: 100%;
-  }
 }
 
 .floating-ticket {
   position: absolute;
-  display: flex;
-  width: 8rem;
-  height: 5.25rem;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 0.8rem;
-  border: 1px solid var(--border-dark);
-  border-radius: 0.9rem;
-  background: linear-gradient(145deg,
-      rgba(48, 48, 48, 0.84),
-      rgba(24, 24, 24, 0.84));
-  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.3);
-  color: rgba(255, 255, 255, 0.55);
-  opacity: 0.5;
-  backdrop-filter: blur(8px);
-} */
 
-.floating-tickets {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.floating-ticket {
-  position: absolute;
-  top: 0;
-  left: 0;
+  top: 50%;
+  left: 50%;
 
   display: flex;
   width: 8rem;
@@ -373,6 +310,7 @@ a {
   flex-direction: column;
   justify-content: space-between;
   padding: 0.8rem;
+
   border: 1px solid var(--border-dark);
   border-radius: 0.9rem;
 
@@ -386,13 +324,6 @@ a {
   color: rgba(255, 255, 255, 0.55);
   opacity: 0.5;
   backdrop-filter: blur(8px);
-
-  /* circular orbit */
-  offset-path: circle(42% at 50% 50%);
-  offset-rotate: 0deg;
-  offset-distance: 0%;
-
-  animation: orbit-ticket 45s linear infinite;
 }
 
 .floating-ticket span {
@@ -404,9 +335,17 @@ a {
   font-size: 0.85rem;
 }
 
-@keyframes orbit-ticket {
+@keyframes rotate-tickets {
+  from {
+    transform:
+      translate(-50%, -50%)
+      rotate(0deg);
+  }
+
   to {
-    offset-distance: 100%;
+    transform:
+      translate(-50%, -50%)
+      rotate(360deg);
   }
 }
 
@@ -418,86 +357,61 @@ a {
 .floating-ticket strong {
   font-size: 0.85rem;
 }
-
 .ticket-one {
-  /* top: 14%;
-  left: 4%; */
-  rotate: -7deg;
-  animation-delay: 0s;
-  /* animation: float-one 10s ease-in-out infinite alternate; */
+  transform: translate(-50%, -50%)
+    rotate(0deg)
+    translateX(19rem)
+    rotate(-7deg);
 }
 
 .ticket-two {
-  /* top: 10%;
-  left: 25%; */
-  rotate: 8deg;
-  animation-delay: -5s;
-
-  /* animation: float-two 12s ease-in-out infinite alternate; */
+  transform: translate(-50%, -50%)
+    rotate(45deg)
+    translateX(19rem)
+    rotate(8deg);
 }
 
 .ticket-three {
-  /* top: 15%;
-  right: 18%; */
-  rotate: -5deg;
-  animation-delay: -10s;
-
-  /* animation: float-three 9s ease-in-out infinite alternate; */
+  transform: translate(-50%, -50%)
+    rotate(90deg)
+    translateX(19rem)
+    rotate(-5deg);
 }
 
 .ticket-four {
-  /* top: 27%;
-  right: -2%; */
-  rotate: -8deg;
-  animation-delay: -15s;
-
-  /* animation: float-one 13s ease-in-out infinite alternate-reverse; */
+  transform: translate(-50%, -50%)
+    rotate(135deg)
+    translateX(19rem)
+    rotate(-8deg);
 }
 
 .ticket-five {
-  /* bottom: 15%;
-  left: 3%; */
-  rotate: -6deg;
-  animation-delay: -20s;
-
-  /* animation: float-three 11s ease-in-out infinite alternate; */
+  transform: translate(-50%, -50%)
+    rotate(180deg)
+    translateX(19rem)
+    rotate(-6deg);
 }
 
 .ticket-six {
-  /* bottom: 7%;
-  left: 23%; */
-  rotate: 7deg;
-  animation-delay: -25s;
-
-  /* animation: float-two 14s ease-in-out infinite alternate-reverse; */
+  transform: translate(-50%, -50%)
+    rotate(225deg)
+    translateX(19rem)
+    rotate(7deg);
 }
 
 .ticket-seven {
-  /* right: 7%;
-  bottom: 10%; */
-  rotate: -6deg;
-  animation-delay: -30s;
-
-  /* animation: float-one 12s ease-in-out infinite alternate; */
+  transform: translate(-50%, -50%)
+    rotate(270deg)
+    translateX(19rem)
+    rotate(-6deg);
 }
 
 .ticket-eight {
-  /* top: 48%;
-  right: 10%; */
-  rotate: 5deg;
-  animation-delay: -35s;
-
-  /* animation: float-three 10s ease-in-out infinite alternate-reverse; */
+  transform: translate(-50%, -50%)
+    rotate(315deg)
+    translateX(19rem)
+    rotate(5deg);
 }
-
-
-
-
-
-
-
-
-
 
 .ticket-two,
 .ticket-six {
@@ -513,35 +427,6 @@ a {
       rgba(25, 25, 25, 0.85));
 }
 
-/* @keyframes float-one {
-  from {
-    transform: translate3d(0, -1rem, 0) rotate(-12deg);
-  }
-
-  to {
-    transform: translate3d(2rem, 2rem, 0) rotate(8deg);
-  }
-}
-
-@keyframes float-two {
-  from {
-    transform: translate3d(-1rem, 1rem, 0) rotate(14deg);
-  }
-
-  to {
-    transform: translate3d(1.5rem, -1.5rem, 0) rotate(-9deg);
-  }
-}
-
-@keyframes float-three {
-  from {
-    transform: translate3d(0, 1rem, 0) rotate(-6deg);
-  }
-
-  to {
-    transform: translate3d(-1.5rem, -2rem, 0) rotate(12deg);
-  }
-} */
 
 /* =========================================================
    Buttons
